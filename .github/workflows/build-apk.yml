@@ -30,6 +30,12 @@ jobs:
       - name: تحميل الحزم
         run: flutter pub get
 
+      - name: فحص Dart
+        run: flutter analyze
+
+      - name: اختبارات Flutter
+        run: flutter test
+
       - name: بناء APK
         run: flutter build apk --release --no-pub
 

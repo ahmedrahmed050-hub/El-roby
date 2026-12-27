@@ -8,7 +8,9 @@
 - **البحث والتصفية**: البحث بالاسم أو الفنان أو الألبوم أو النوع، مع فلاتر تفاعلية حسب الفنان والألبوم.
 - **الملفات الصوتية المحلية**: اختيار ملفات من الجهاز (`MP3`, `M4A`, `WAV`, `AAC`, `OGG`, `FLAC`) وتشغيلها دون إنترنت.
 - **خدمات Firebase**: Cloud Firestore، Firebase Storage، Firebase Authentication (البريد الإلكتروني وكلمة المرور + الدخول كزائر)، وFirebase Analytics.
-- **وضع المعاينة الآمن**: يعمل التطبيق مباشرةً بمقاطع تجريبية حتى قبل استبدال ملف `google-services.json` التجريبي.
+- **بدون إعلانات**: لا يحتوي التطبيق على SDK إعلانات أو وحدات إعلانية.
+- **مكتبة مرنة**: بث ملفات تملك حقوقها أو ملفات بترخيص يسمح بالبث، مع تشغيل ملفات الجهاز دون اتصال.
+- **وضع المعاينة الآمن**: يعمل التطبيق مباشرةً بمقاطع تجريبية حتى قبل إعداد Firebase الحقيقي.
 
 ## خطوات إكمال الربط مع Firebase (`music-9c115`)
 
@@ -17,12 +19,13 @@
    - حمّل ملف `google-services.json` الحقيقي لتطبيق الأندرويد `com.example.musicapp`.
    - استبدل الملف الحالي في: `android/app/google-services.json`.
 
-2. **تحديث `lib/firebase_options.dart` (مُوصى به):**
+2. **إعداد Firebase للمنصات الأخرى (اختياري):**
    ```bash
    dart pub global activate flutterfire_cli
    flutterfire configure --project=music-9c115
    ```
-   سيقوم هذا الأمر بتحديث قيم `apiKey` و`appId` الحقيقية لـ Android وiOS تلقائياً.
+   Android يقرأ الإعدادات من `google-services.json` مباشرةً. استخدم FlutterFire
+   لتوليد إعدادات iOS إذا أردت دعم iPhone لاحقاً.
 
 3. **تفعيل الخدمات داخل Firebase Console:**
    - **Authentication**: فعّل *Email/Password* و*Anonymous*.
@@ -44,6 +47,10 @@
    }
    ```
    > ملاحظة: إذا تركت `audioUrl` فارغاً ووضعت `storagePath`، فسيجلب التطبيق رابط التحميل تلقائياً من Firebase Storage.
+
+   ارفع فقط الأغاني التي تملك حقوقها أو التي يسمح ترخيصها بالبث. ملفات
+   `google-services.json` التجريبية الموجودة في المستودع لا تفعّل الاتصال؛ يلزم
+   تحميل الملف الحقيقي من إعدادات تطبيق Android في Firebase Console وإعادة بناء APK.
 
 ## التشغيل والتحقق
 

@@ -93,7 +93,7 @@ class _AuthScreenState extends State<AuthScreen> {
                   if (!connected) ...[
                     const SizedBox(height: 8),
                     const Text(
-                      'لتفعيل تسجيل الدخول والمزامنة السحابية، استبدل ملف android/app/google-services.json بالملف الحقيقي من Firebase Console ثم حدّث lib/firebase_options.dart.',
+                      'لتفعيل تسجيل الدخول والمكتبة السحابية، استبدل android/app/google-services.json بملف Android الحقيقي من Firebase Console ثم أعد بناء التطبيق.',
                       style: TextStyle(
                         color: AppTheme.accentGold,
                         fontSize: 12,

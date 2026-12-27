@@ -38,16 +38,18 @@ class FirebaseService {
     _initialized = true;
 
     try {
-      if (DefaultFirebaseOptions.hasPlaceholderValues) {
+      final app = defaultTargetPlatform == TargetPlatform.android
+          ? await Firebase.initializeApp()
+          : await Firebase.initializeApp(
+              options: DefaultFirebaseOptions.currentPlatform,
+            );
+      if (_containsPlaceholderValues(app.options.apiKey, app.options.appId)) {
         _isAvailable = false;
         _statusMessage =
-            'التطبيق يعمل حالياً في الوضع التجريبي/المحلي. لاستخدام مشروع Firebase (${DefaultFirebaseOptions.projectId})، استبدل ملف android/app/google-services.json بالملف الحقيقي من Firebase Console.';
+            'إعداد Firebase غير مكتمل. نزّل google-services.json الحقيقي لتطبيق Android ثم أعد بناء التطبيق.';
         return;
       }
 
-      await Firebase.initializeApp(
-        options: DefaultFirebaseOptions.currentPlatform,
-      );
       _isAvailable = true;
       _statusMessage = null;
       await logEvent('app_ready');
@@ -56,6 +58,13 @@ class FirebaseService {
       _statusMessage = 'تعذر الاتصال بـ Firebase حالياً: $e';
       debugPrint('Firebase initialization skipped: $e');
     }
+  }
+
+  bool _containsPlaceholderValues(String apiKey, String appId) {
+    return apiKey.contains('TransferYourRealKeyHere') ||
+        apiKey.contains('YOUR_') ||
+        appId.contains('...') ||
+        appId.contains('YOUR_');
   }
 
   // ------------------------- Auth -------------------------

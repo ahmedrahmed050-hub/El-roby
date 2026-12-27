@@ -123,7 +123,8 @@ class HomeScreen extends StatelessWidget {
     LibraryProvider library,
   ) {
     final text = !firebase.isAvailable
-        ? 'وضع المعاينة المحلية: لاستخدام قاعدة بيانات Firebase (music-9c115)، استبدل ملف google-services.json بالملف الحقيقي.'
+        ? firebase.statusMessage ??
+            'وضع المعاينة المحلية: لإظهار أغاني Firebase (music-9c115)، استخدم ملف google-services.json الحقيقي.'
         : 'تم الاتصال بـ Firebase بنجاح، ولا توجد مستندات بعد في مجموعة songs؛ يتم عرض مقاطع تجريبية.';
 
     return Container(
@@ -193,11 +194,35 @@ class HomeScreen extends StatelessWidget {
           ),
           const SizedBox(height: 6),
           Text(
-            'استمع إلى موسيقاك من السحابة أو من جهازك في أي وقت وبجودة عالية.',
+            'مكتبتك الموسيقية، أونلاين ومن جهازك، من غير إعلانات.',
             style: TextStyle(
               color: Colors.white.withValues(alpha: 0.88),
               fontSize: 13.5,
               height: 1.45,
+            ),
+          ),
+          const SizedBox(height: 16),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: Colors.white.withValues(alpha: 0.12),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.22)),
+            ),
+            child: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.block_rounded, color: Colors.white, size: 15),
+                SizedBox(width: 6),
+                Text(
+                  'بدون إعلانات',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
             ),
           ),
           const SizedBox(height: 16),
