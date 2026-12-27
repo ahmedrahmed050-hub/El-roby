@@ -1,0 +1,60 @@
+# تطبيق نغمات (Flutter + Firebase)
+
+تطبيق موسيقى عربي متكامل بواجهة **RTL** مبني بـ **Flutter 3.50** ومُجهّز للربط مع مشروع Firebase **`music-9c115`** باسم الحزمة **`com.example.musicapp`**.
+
+## المميزات
+- مشغل صوت متكامل (`just_audio` + `audio_session`): تشغيل/إيقاف، التالي/السابق، شريط التقدم، تشغيل عشوائي، تكرار (متوقف / الكل / مقطع واحد)، مشغل مصغّر ثابت وقائمة انتظار.
+- **المفضلة وقوائم التشغيل**: إنشاء/حذف قوائم التشغيل وإضافة/إزالة المقاطع، مع حفظ محلي فوري ومزامنة تلقائية مع **Cloud Firestore** عند تسجيل الدخول.
+- **البحث والتصفية**: البحث بالاسم أو الفنان أو الألبوم أو النوع، مع فلاتر تفاعلية حسب الفنان والألبوم.
+- **الملفات الصوتية المحلية**: اختيار ملفات من الجهاز (`MP3`, `M4A`, `WAV`, `AAC`, `OGG`, `FLAC`) وتشغيلها دون إنترنت.
+- **خدمات Firebase**: Cloud Firestore، Firebase Storage، Firebase Authentication (البريد الإلكتروني وكلمة المرور + الدخول كزائر)، وFirebase Analytics.
+- **وضع المعاينة الآمن**: يعمل التطبيق مباشرةً بمقاطع تجريبية حتى قبل استبدال ملف `google-services.json` التجريبي.
+
+## خطوات إكمال الربط مع Firebase (`music-9c115`)
+
+1. **استبدال `google-services.json` (Android):**
+   - افتح [Firebase Console](https://console.firebase.google.com/) ← مشروع `music-9c115` ← **Project Settings**.
+   - حمّل ملف `google-services.json` الحقيقي لتطبيق الأندرويد `com.example.musicapp`.
+   - استبدل الملف الحالي في: `android/app/google-services.json`.
+
+2. **تحديث `lib/firebase_options.dart` (مُوصى به):**
+   ```bash
+   dart pub global activate flutterfire_cli
+   flutterfire configure --project=music-9c115
+   ```
+   سيقوم هذا الأمر بتحديث قيم `apiKey` و`appId` الحقيقية لـ Android وiOS تلقائياً.
+
+3. **تفعيل الخدمات داخل Firebase Console:**
+   - **Authentication**: فعّل *Email/Password* و*Anonymous*.
+   - **Cloud Firestore**: أنشئ قاعدة البيانات وطبّق القواعد الموجودة في ملف `firestore.rules`.
+   - **Storage**: فعّل الحاوية `music-9c115.firebasestorage.app` وطبّق القواعد في `storage.rules`.
+
+4. **بنية المستند في مجموعة `songs` داخل Firestore:**
+   ```json
+   {
+     "title": "اسم الأغنية",
+     "artist": "اسم الفنان",
+     "album": "اسم الألبوم",
+     "genre": "موسيقى هادئة",
+     "audioUrl": "https://...",
+     "storagePath": "songs/track1.mp3",
+     "coverUrl": "https://...",
+     "durationSeconds": 240,
+     "createdAt": 1735300000000
+   }
+   ```
+   > ملاحظة: إذا تركت `audioUrl` فارغاً ووضعت `storagePath`، فسيجلب التطبيق رابط التحميل تلقائياً من Firebase Storage.
+
+## التشغيل والتحقق
+
+```bash
+flutter pub get
+flutter analyze
+flutter test
+flutter run
+```
+
+لبناء ملف APK:
+```bash
+flutter build apk --release
+```

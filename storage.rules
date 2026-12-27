@@ -1,0 +1,16 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // ملفات الصوت وأغلفة الألبومات: القراءة متاحة للمستمعين.
+    match /songs/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /covers/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}

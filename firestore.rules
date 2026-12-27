@@ -1,0 +1,22 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // مجموعة الأغاني العامة: القراءة متاحة للجميع (أو اجعلها request.auth != null).
+    // الكتابة تتم عبر لوحة Firebase Console أو Admin SDK فقط.
+    match /songs/{songId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // بيانات المستخدم الشخصية (المفضلة).
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+
+      // قوائم التشغيل الخاصة بالمستخدم.
+      match /playlists/{playlistId} {
+        allow read, write: if request.auth != null && request.auth.uid == userId;
+      }
+    }
+  }
+}
