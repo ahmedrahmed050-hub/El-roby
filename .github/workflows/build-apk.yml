@@ -1,0 +1,39 @@
+
+name: Build El Roby APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: تحميل المشروع
+        uses: actions/checkout@v4
+
+      - name: إعداد Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: إعداد Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+
+      - name: تحميل الحزم
+        run: flutter pub get
+
+      - name: بناء APK
+        run: flutter build apk --release
+
+      - name: حفظ ملف APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: El-Roby-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
