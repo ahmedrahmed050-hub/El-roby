@@ -56,7 +56,7 @@ class MusicApp extends StatelessWidget {
         ),
       ],
       child: MaterialApp(
-        title: 'نغمات',
+        title: 'El roby',
         debugShowCheckedModeBanner: false,
         locale: const Locale('ar'),
         supportedLocales: const [

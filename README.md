@@ -1,4 +1,4 @@
-# تطبيق نغمات (Flutter + Firebase)
+# تطبيق El roby (Flutter + Firebase)
 
 تطبيق موسيقى عربي متكامل بواجهة **RTL** مبني بـ **Flutter 3.50** ومُجهّز للربط مع مشروع Firebase **`music-9c115`** باسم الحزمة **`com.example.musicapp`**.
 

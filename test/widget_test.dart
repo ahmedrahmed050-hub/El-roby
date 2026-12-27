@@ -94,7 +94,7 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('نغمات'), findsWidgets);
+    expect(find.text('El roby'), findsWidgets);
     expect(find.text('الرئيسية'), findsOneWidget);
     expect(find.text('بحث'), findsOneWidget);
     expect(find.text('مكتبتي'), findsOneWidget);
