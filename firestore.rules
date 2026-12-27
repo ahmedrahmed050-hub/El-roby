@@ -1,22 +1,33 @@
 rules_version = '2';
-
 service cloud.firestore {
   match /databases/{database}/documents {
-    // مجموعة الأغاني العامة: القراءة متاحة للجميع (أو اجعلها request.auth != null).
-    // الكتابة تتم عبر لوحة Firebase Console أو Admin SDK فقط.
     match /songs/{songId} {
-      allow read: if true;
-      allow write: if false;
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+                    && request.auth.uid == request.resource.data.uploaderId;
+      allow update: if request.auth != null
+                    && request.auth.uid == resource.data.uploaderId
+                    && request.resource.data.uploaderId == resource.data.uploaderId;
+      allow delete: if request.auth != null
+                    && request.auth.uid == resource.data.uploaderId;
     }
 
-    // بيانات المستخدم الشخصية (المفضلة).
     match /users/{userId} {
       allow read, write: if request.auth != null && request.auth.uid == userId;
 
-      // قوائم التشغيل الخاصة بالمستخدم.
       match /playlists/{playlistId} {
         allow read, write: if request.auth != null && request.auth.uid == userId;
       }
+    }
+
+    match /playlists/{playlistId} {
+      allow read, delete: if request.auth != null
+                          && request.auth.uid == resource.data.ownerId;
+      allow create: if request.auth != null
+                    && request.auth.uid == request.resource.data.ownerId;
+      allow update: if request.auth != null
+                    && request.auth.uid == resource.data.ownerId
+                    && request.resource.data.ownerId == resource.data.ownerId;
     }
   }
 }

@@ -12,7 +12,7 @@
 		<string>en</string>
 	</array>
 	<key>CFBundleDisplayName</key>
-	<string>El roby</string>
+	<string>Elroby</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>audio</string>

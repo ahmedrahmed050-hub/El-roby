@@ -37,7 +37,7 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
             const SizedBox(width: 10),
-            const Text('El roby'),
+            const Text('Elroby'),
           ],
         ),
         actions: [
@@ -185,7 +185,7 @@ class HomeScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
-            'أهلاً بك في El roby',
+            'أهلاً بك في Elroby',
             style: TextStyle(
               color: Colors.white,
               fontSize: 22,

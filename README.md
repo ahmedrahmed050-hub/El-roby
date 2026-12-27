@@ -1,4 +1,4 @@
-# تطبيق El roby (Flutter + Firebase)
+# تطبيق Elroby (Flutter + Firebase)
 
 تطبيق موسيقى عربي متكامل بواجهة **RTL** مبني بـ **Flutter 3.50** ومُجهّز للربط مع مشروع Firebase **`music-9c115`** باسم الحزمة **`com.example.musicapp`**.
 
@@ -17,7 +17,7 @@
 1. **استبدال `google-services.json` (Android):**
    - افتح [Firebase Console](https://console.firebase.google.com/) ← مشروع `music-9c115` ← **Project Settings**.
    - حمّل ملف `google-services.json` الحقيقي لتطبيق الأندرويد `com.example.musicapp`.
-   - استبدل الملف الحالي في: `android/app/google-services.json`.
+   - للبناء على GitHub Actions، أضف محتوى الملف كـ repository secret باسم `GOOGLE_SERVICES_JSON`. سيضعه workflow تلقائياً في `android/app/google-services.json` ويتحقق من المشروع واسم الحزمة قبل البناء.
 
 2. **إعداد Firebase للمنصات الأخرى (اختياري):**
    ```bash
@@ -29,7 +29,7 @@
 
 3. **تفعيل الخدمات داخل Firebase Console:**
    - **Authentication**: فعّل *Email/Password* و*Anonymous*.
-   - **Cloud Firestore**: أنشئ قاعدة البيانات وطبّق القواعد الموجودة في ملف `firestore.rules`.
+   - **Cloud Firestore**: أنشئ قاعدة البيانات وطبّق القواعد الموجودة في ملف `firestore.rules`. اسمح للمستخدم بتسجيل الدخول (بما فيه Anonymous) قبل قراءة مكتبة الأغاني.
    - **Storage**: فعّل الحاوية `music-9c115.firebasestorage.app` وطبّق القواعد في `storage.rules`.
 
 4. **بنية المستند في مجموعة `songs` داخل Firestore:**
@@ -48,9 +48,13 @@
    ```
    > ملاحظة: إذا تركت `audioUrl` فارغاً ووضعت `storagePath`، فسيجلب التطبيق رابط التحميل تلقائياً من Firebase Storage.
 
-   ارفع فقط الأغاني التي تملك حقوقها أو التي يسمح ترخيصها بالبث. ملفات
-   `google-services.json` التجريبية الموجودة في المستودع لا تفعّل الاتصال؛ يلزم
-   تحميل الملف الحقيقي من إعدادات تطبيق Android في Firebase Console وإعادة بناء APK.
+تُخزّن قوائم التطبيق تحت `users/{uid}/playlists/{playlistId}`. القاعدة المنفصلة
+`/playlists/{playlistId}` مهيأة فقط للمستندات التي تحتوي `ownerId`؛ التطبيق لا
+يكتب قوائم في هذا المسار.
+
+   ارفع فقط الأغاني التي تملك حقوقها أو التي يسمح ترخيصها بالبث.    ملف `google-services.json` التجريبي الموجود في المستودع لا يفعّل الاتصال؛ عند
+   عدم ضبط secret سيبني workflow نسخة معاينة محلية فقط، ولن يعمل تسجيل الدخول أو
+   دليل الأغاني السحابي.
 
 ## التشغيل والتحقق
 

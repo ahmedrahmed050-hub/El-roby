@@ -1,16 +1,22 @@
 rules_version = '2';
-
 service firebase.storage {
   match /b/{bucket}/o {
-    // ملفات الصوت وأغلفة الألبومات: القراءة متاحة للمستمعين.
-    match /songs/{allPaths=**} {
-      allow read: if true;
-      allow write: if false;
+    match /songs/{userId}/{fileName} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+                    && request.auth.uid == userId
+                    && request.resource.size < 20 * 1024 * 1024
+                    && request.resource.contentType.matches('audio/.*');
+      allow delete: if request.auth != null && request.auth.uid == userId;
     }
 
-    match /covers/{allPaths=**} {
-      allow read: if true;
-      allow write: if false;
+    match /covers/{userId}/{fileName} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+                    && request.auth.uid == userId
+                    && request.resource.size < 5 * 1024 * 1024
+                    && request.resource.contentType.matches('image/.*');
+      allow delete: if request.auth != null && request.auth.uid == userId;
     }
   }
 }

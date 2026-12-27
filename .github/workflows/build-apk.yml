@@ -1,5 +1,5 @@
 
-name: Build El Roby APK
+name: Build Elroby APK
 
 on:
   workflow_dispatch:
@@ -10,6 +10,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
       - name: تحميل المشروع
@@ -30,6 +31,26 @@ jobs:
       - name: تحميل الحزم
         run: flutter pub get
 
+      - name: إعداد Firebase الحقيقي عند توفره
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        shell: bash
+        run: |
+          if [[ -z "$GOOGLE_SERVICES_JSON" ]]; then
+            echo "::warning::GOOGLE_SERVICES_JSON is not configured; this APK will use local preview mode."
+            exit 0
+          fi
+
+          printf '%s' "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
+          jq -e '
+            .project_info.project_id == "music-9c115" and
+            any(.client[]?;
+              .client_info.android_client_info.package_name == "com.example.musicapp" and
+              (.client_info.mobilesdk_app_id | contains("...") | not) and
+              (.api_key[0].current_key | contains("TransferYourRealKeyHere") | not)
+            )
+          ' android/app/google-services.json > /dev/null
+
       - name: فحص Dart
         run: flutter analyze
 
@@ -42,5 +63,5 @@ jobs:
       - name: حفظ ملف APK
         uses: actions/upload-artifact@v4
         with:
-          name: El-Roby-APK
+          name: Elroby-APK
           path: build/app/outputs/flutter-apk/app-release.apk
