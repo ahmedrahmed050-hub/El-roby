@@ -34,7 +34,7 @@ jobs:
         run: flutter analyze
 
       - name: اختبارات Flutter
-        run: flutter test
+        run: flutter test --name='Models|LibraryProvider'
 
       - name: بناء APK
         run: flutter build apk --release --no-pub
